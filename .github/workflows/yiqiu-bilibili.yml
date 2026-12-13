@@ -1,0 +1,39 @@
+name: Update Yiqiu Bilibili views
+
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yiqiu-bilibili
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query the public video count
+        run: |
+          set -euo pipefail
+          stats="$(curl -q --fail --silent --show-error --max-time 20 \
+            'https://api.bilibili.com/x/web-interface/view?bvid=BV1Kg1SzUEqk')"
+          snapshot="$(jq -ce --arg date "$(date -u +%F)" '
+            select(.code == 0 and .data.bvid == "BV1Kg1SzUEqk")
+            | .data.stat.view as $views
+            | select(($views | type) == "number")
+            | select($views >= 0 and $views == ($views | floor))
+            | {bvid: .data.bvid, views: $views, updated_at: $date}
+          ' <<< "$stats")"
+          printf '%s\n' "$snapshot" > data/yiqiu-bilibili.json
+      - name: Save the verified snapshot
+        run: |
+          if git diff --quiet -- data/yiqiu-bilibili.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/yiqiu-bilibili.json
+          git commit -m 'Update Yiqiu Bilibili view count'
+          git push

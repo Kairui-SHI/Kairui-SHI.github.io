@@ -25,10 +25,6 @@
       <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
-    <a id="spatial-toggle" href="spatial/" title="An interactive 3D version of this page">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-      <span>Explore in 3D</span>
-    </a>
     <script>
       (function() {
         var saved = localStorage.getItem('theme');
@@ -74,8 +70,7 @@
                   <!-- <a href="data/Kairui-Resume.pdf">CV</a> &nbsp/&nbsp -->
                   <!-- <a href="https://scholar.google.com/citations?user=0jVr_XwAAAAJ&hl=en">Google Scholar</a> &nbsp/&nbsp -->
                   <a href="https://github.com/Kairui-SHI">Github</a> &nbsp/&nbsp
-                  <a href="https://www.linkedin.com/in/kairui-shi-5342a52ab/">linkedin</a> &nbsp;/&nbsp;
-                  <a href="paper-reading-log/">Paper Reading Log</a>
+                  <a href="https://www.linkedin.com/in/kairui-shi-5342a52ab/">linkedin</a>
                 </p>
               </td>
               <td style="padding:2.5%;width:40%;max-width:40%">
@@ -101,6 +96,59 @@
           </tbody></table>
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             
+          <tr onmouseout="egocpt_stop()" onmouseover="egocpt_start()" class="paper-row">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id="egocpt_after">
+                  <video width="160" height="160" id="egocpt_video" data-src="./images/egocpt/linkedin-demo.mp4" muted loop playsinline preload="none" style="object-fit:cover;">
+                  </video>
+                </div>
+                <img src="./images/egocpt/linkedin-poster.jpg" width="160" height="160" id="egocpt_image" alt="EgoCPT overview video preview" style="object-fit:cover;">
+              </div>
+              <script type="text/javascript">
+                function egocpt_start() {
+                  var preview = document.getElementById('egocpt_after');
+                  var video = document.getElementById('egocpt_video');
+                  if (!video.hasAttribute('src')) video.setAttribute('src', video.dataset.src);
+                  preview.style.opacity = '1';
+                  video.play();
+                }
+
+                function egocpt_stop() {
+                  var preview = document.getElementById('egocpt_after');
+                  var video = document.getElementById('egocpt_video');
+                  preview.style.opacity = '0';
+                  video.pause();
+                  video.removeAttribute('src');
+                  video.load();
+                }
+
+                egocpt_stop();
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://ego-cpt.github.io/">
+                <papertitle>EgoCPT: Learning Dexterous Manipulation from a Single Ego-Centric Video with Contact-Aware Optimization</papertitle>
+              </a>
+              <br>
+              <a href="https://www.linkedin.com/in/zhixin-sun-867335292/">Zhixin Sun</a>,
+              <strong>Kairui Shi</strong>,
+              <a href="https://teoren0217.github.io/">Tianao Ren</a>,
+              <a href="https://users.ece.northwestern.edu/~mya671/">Ming Yang</a>,
+              <a href="https://profiles.stanford.edu/mark-cutkosky">Mark Cutkosky</a>,
+              <a href="https://jxu.ai/">James Jingxi Xu</a>
+              <br>
+              <em>arXiv preprint, 2026</em>.
+              <br>
+              <a href="https://ego-cpt.github.io/">project page</a>
+              /
+              <a href="https://arxiv.org/abs/2610.17572">paper</a>
+              /
+              <a href="https://www.youtube.com/watch?v=ekI-HM7igD0">video</a>
+              <p>Learn robot-feasible dexterous manipulation from a single ego-centric video through contact-aware optimization of hand poses, contacts, and force allocation.</p>
+            </td>
+          </tr>
+
           <tr onmouseout="fusionsense_stop()" onmouseover="fusionsense_start()" class="paper-row">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
@@ -178,8 +226,32 @@
             </tr>
           </tbody></table>
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr class="paper-row">
-              <td style="padding:20px;width:25%;vertical-align:middle"></td>
+            <tr class="paper-row" onmouseover="mano_start()" onmouseout="mano_stop()">
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <div class="two" id="mano_animation">
+                    <img id="mano_gif" data-src="./images/mano/mano-viewer.gif" width="160" height="160" alt="Animated MANO hand pose preview" style="object-fit:cover;">
+                  </div>
+                  <img src="./images/mano/mano-viewer.jpg" width="160" height="160" alt="MANO Hand Online Viewer preview" style="object-fit:cover;">
+                </div>
+                <script>
+                  function mano_start() {
+                    var animation = document.getElementById('mano_animation');
+                    var gif = document.getElementById('mano_gif');
+                    if (!gif.hasAttribute('src')) gif.setAttribute('src', gif.dataset.src);
+                    animation.style.opacity = '1';
+                  }
+
+                  function mano_stop() {
+                    var animation = document.getElementById('mano_animation');
+                    var gif = document.getElementById('mano_gif');
+                    animation.style.opacity = '0';
+                    gif.removeAttribute('src');
+                  }
+
+                  mano_stop();
+                </script>
+              </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <a href="https://kairui-shi.github.io/MANO-HAND-ONLINE/"><papertitle>MANO Hand Online Viewer</papertitle></a>
                 <br>
@@ -189,6 +261,67 @@
                   /
                   <a href="https://github.com/Kairui-SHI/MANO-HAND-ONLINE">code</a>
                 </p>
+              </td>
+            </tr>
+            <tr class="paper-row" onmouseover="yiqiu_start()" onmouseout="yiqiu_stop()">
+              <td style="padding:20px;width:25%;vertical-align:middle">
+                <div class="one">
+                  <div class="two" id="yiqiu_animation">
+                    <video id="yiqiu_video" data-src="./images/yiqiu/echogo-promo.mp4" width="160" height="160" muted loop playsinline preload="none" style="object-fit:cover;">
+                    </video>
+                  </div>
+                  <img src="./images/yiqiu/promo-poster.jpg" width="160" height="160" alt="Yiqiu EchoGo preview" style="object-fit:cover;">
+                </div>
+                <script>
+                  function yiqiu_start() {
+                    var animation = document.getElementById('yiqiu_animation');
+                    var video = document.getElementById('yiqiu_video');
+                    if (!video.hasAttribute('src')) video.setAttribute('src', video.dataset.src);
+                    animation.style.opacity = '1';
+                    video.play();
+                  }
+
+                  function yiqiu_stop() {
+                    var animation = document.getElementById('yiqiu_animation');
+                    var video = document.getElementById('yiqiu_video');
+                    animation.style.opacity = '0';
+                    video.pause();
+                    video.removeAttribute('src');
+                    video.load();
+                  }
+
+                  yiqiu_stop();
+                </script>
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <a href="https://yiqiu-go.github.io/"><papertitle>Yiqiu EchoGo</papertitle></a>
+                <br>
+                <p style="margin:6px 0 0 0;">A local Go analysis application that combines KataGo evaluations with natural-language explanations, helping players understand not only which move went wrong, but why.</p>
+                <p style="margin:6px 0 0 0;">
+                  <a href="https://yiqiu-go.github.io/">website</a>
+                  /
+                  <a href="https://github.com/yiqiu-go/yiqiu-go.github.io">code</a>
+                  /
+                  <a id="yiqiu-bilibili" href="https://www.bilibili.com/video/BV1Kg1SzUEqk/">Bilibili</a>
+                </p>
+                <script>
+                  (async function () {
+                    // Read the branch directly: bot commits need not trigger a Pages rebuild.
+                    const source = 'https://raw.githubusercontent.com/Kairui-SHI/Kairui-SHI.github.io/master/data/yiqiu-bilibili.json';
+                    try {
+                      const response = await fetch(source, { cache: 'no-cache' });
+                      if (!response.ok) return;
+                      const stats = await response.json();
+                      if (stats.bvid !== 'BV1Kg1SzUEqk' || !Number.isSafeInteger(stats.views) ||
+                          stats.views < 0 || !Number.isFinite(Date.parse(stats.updated_at))) return;
+                      const link = document.getElementById('yiqiu-bilibili');
+                      link.textContent = 'Bilibili · ' + stats.views.toLocaleString('en-US') + ' views';
+                      link.title = 'Updated ' + stats.updated_at.slice(0, 10) + ' (UTC)';
+                    } catch {
+                      // Keep the video link usable when the count is unavailable.
+                    }
+                  })();
+                </script>
               </td>
             </tr>
           </tbody></table>
