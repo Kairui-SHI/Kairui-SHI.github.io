@@ -1,0 +1,29 @@
+index.html
+  s_43a64d431ecc0b::t_1f7cedea893f39 10
+  s_43a64d431ecc0b::t_6c73d8d2234d61 24-33,36-38,57-58,61,64-65,67,81,97,110-111,222,238,242,347
+stylesheet.css
+  s_43a64d431ecc0b::t_72dd0a7c79ef7c 194-196,199,207-208,225-233,235-245,248-249,251-252,254-255,257,259-261,271-274,276-277,279,282,285-286,290-296,298-302
+  s_43a64d431ecc0b::t_36b08d5041b83d 197-198,200-206,209-224,234,246-247,250,253,256,258,262-270,275,278,280-281,283-284,287-289,297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5af04e28e18913143a17970273a296b73bf0d85",
+  "prompts": {},
+  "sessions": {
+    "s_43a64d431ecc0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f80ae-5b12-75e1-b9a8-f59651a99132",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kairui Shi <kairui.shi@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1f7cedea893f39": 61,
+    "t_36b08d5041b83d": 61,
+    "t_6c73d8d2234d61": 58,
+    "t_72dd0a7c79ef7c": 60
+  }
+}
