@@ -1,0 +1,43 @@
+data/yiqiu-bilibili.json
+  s_43a64d431ecc0b::t_ba537ba074be4b 1
+index.html
+  s_43a64d431ecc0b::t_ba537ba074be4b 304-305,307-324
+  s_43a64d431ecc0b::t_36b271e7136a5f 103,106
+  s_43a64d431ecc0b::t_2dc9360ed56417 99-102,104-105,107-144,146-151
+  s_43a64d431ecc0b::t_c8408bf96c4251 229-254
+  s_43a64d431ecc0b::t_60d3fdcd470c4b 145
+  s_43a64d431ecc0b::t_8bb7e9efac6ffe 266-303,306,325-326
+  s_43a64d431ecc0b::t_b5ea09272d7074 73
+.github/workflows/yiqiu-bilibili.yml
+  s_43a64d431ecc0b::t_ba537ba074be4b 1-39
+stylesheet.css
+  s_43a64d431ecc0b::t_b5ea09272d7074 163,190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e393c47c6d5139f935754591c3d4dbf5341be27",
+  "prompts": {},
+  "sessions": {
+    "s_43a64d431ecc0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f80ae-5b12-75e1-b9a8-f59651a99132",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kairui Shi <kairui.shi@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2dc9360ed56417": 37,
+    "t_36b271e7136a5f": 38,
+    "t_60d3fdcd470c4b": 40,
+    "t_7a9b6e73415fa3": 32,
+    "t_8bb7e9efac6ffe": 36,
+    "t_b36648369b9821": 32,
+    "t_b5ea09272d7074": 31,
+    "t_ba537ba074be4b": 49,
+    "t_c8408bf96c4251": 33,
+    "t_fa34fe76a340cb": 31
+  }
+}
